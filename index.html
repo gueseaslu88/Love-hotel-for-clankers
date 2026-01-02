@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Love Hotel Locator 💗</title>
+    <meta charset="utf-8" />
+    <style>
+      /* Make the map full screen */
+      #map {
+        height: 100vh;
+        width: 100%;
+      }
+    </style>
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"
+      defer
+    ></script>
+    <script>
+      let map;
+
+      function initMap() {
+        // Center the map (example: Tokyo)
+        map = new google.maps.Map(document.getElementById("map"), {
+          center: { lat: 35.6895, lng: 139.6917 },
+          zoom: 12,
+        });
+
+        // Love hotel locations
+        const hotels = [
+          { name: "💗 Love Hotel Sakura", lat: 35.6938, lng: 139.7034 },
+          { name: "💗 Hotel Rose", lat: 35.6890, lng: 139.7000 },
+          { name: "💗 Sweet Night Inn", lat: 35.6828, lng: 139.7660 },
+        ];
+
+        // Add markers
+        hotels.forEach((hotel) => {
+          const marker = new google.maps.Marker({
+            position: { lat: hotel.lat, lng: hotel.lng },
+            map: map,
+            title: hotel.name,
+          });
+
+          const infoWindow = new google.maps.InfoWindow({
+            content: `<h3>${hotel.name}</h3>`,
+          });
+
+          marker.addListener("click", () => {
+            infoWindow.open(map, marker);
+          });
+        });
+      }
+
+      // Wait until API loads
+      window.initMap = initMap;
+    </script>
+  </head>
+  <body>
+    <div id="map"></div>
+  </body>
+</html>
